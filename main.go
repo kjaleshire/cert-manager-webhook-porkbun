@@ -22,4 +22,3 @@ func main() {
 	// the different implementations.
 	cmd.RunWebhookServer(GroupName, porkbun.New())
 }
-

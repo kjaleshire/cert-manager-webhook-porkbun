@@ -16,17 +16,13 @@ This is an unofficial webhook solver for [cert-manager](https://cert-manager.io/
     ```
     kubectl create secret generic porkbun-key \
         --from-literal=api-key=<your key> \
-        --from-literal=secret-key=<your key> \
-        --from-literal=zone-name=example.com.
+        --from-literal=secret-key=<your key>
     ```
 
-3. Create a role and role binding:
+    The secret must be in the same namespace as the webhook; the chart grants
+    the webhook's service account permission to read it.
 
-    ```
-    kubectl apply -f rbac.yaml
-    ```
-
-4. Configure a certificate issuer:
+3. Configure a certificate issuer:
 
     ```yaml
     apiVersion: cert-manager.io/v1

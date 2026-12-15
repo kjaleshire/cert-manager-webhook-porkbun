@@ -24,17 +24,17 @@ jobs:
       id-token: write
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
 
     - name: Docker meta
       id: meta
-      uses: docker/metadata-action@v4
+      uses: docker/metadata-action@v6
       with:
         images: ${{ env.IMAGE_REGISTRY }}/cert-manager-webhook-porkbun
 
     - name: Build image
       id: build-image
-      uses: redhat-actions/buildah-build@v2
+      uses: redhat-actions/buildah-build@v3
       with:
         image: cert-manager-webhook-porkbun
         tags: ${{ steps.meta.outputs.tags }}
@@ -44,7 +44,7 @@ jobs:
 
     - name: Push image
       if: github.event_name != 'pull_request'
-      uses: redhat-actions/push-to-registry@v2
+      uses: redhat-actions/push-to-registry@v3
       with:
         tags: ${{ steps.build-image.outputs.tags }}
         username: ${{ env.REGISTRY_USER }}

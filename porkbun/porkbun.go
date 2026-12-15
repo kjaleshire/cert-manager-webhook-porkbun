@@ -18,7 +18,7 @@ import (
 )
 
 type PorkbunSolver struct {
-	kube     *kubernetes.Clientset
+	kube *kubernetes.Clientset
 }
 
 func (e *PorkbunSolver) Name() string {
@@ -60,7 +60,7 @@ func (e *PorkbunSolver) resolveSecretRef(selector corev1.SecretKeySelector, ch *
 
 	bytes, ok := secret.Data[selector.Key]
 	if !ok {
-		return "", fmt.Errorf("secret %q %q does not contain key %q: %s", ch.ResourceNamespace, selector.Name, selector.Key, err)
+		return "", fmt.Errorf("secret %q %q does not contain key %q", ch.ResourceNamespace, selector.Name, selector.Key)
 	}
 
 	return string(bytes), nil
@@ -122,13 +122,12 @@ func (e *PorkbunSolver) CleanUp(ch *acme.ChallengeRequest) error {
 
 	for _, record := range records {
 		if record.Type == "TXT" && record.Name == name && record.Content == ch.Key {
-			id, err := strconv.ParseInt(record.ID, 10, 32)
+			id, err := strconv.Atoi(record.ID)
 			if err != nil {
 				return fmt.Errorf("found TXT record, but it's ID is malformed: %s", err)
 			}
 
-			record.Content = ch.Key
-			err = client.DeleteRecord(context.Background(), domain, int(id))
+			err = client.DeleteRecord(context.Background(), domain, id)
 			if err != nil {
 				return fmt.Errorf("delete record error: %s", err)
 			}
