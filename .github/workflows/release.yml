@@ -8,6 +8,9 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      # Needed to create releases and push the chart index to the pages branch.
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
