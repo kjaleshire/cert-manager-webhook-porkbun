@@ -27,4 +27,5 @@ go.work.sum
 _test
 _out
 
+# Don't track vendored dependencies
 vendor
